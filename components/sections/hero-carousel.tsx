@@ -8,14 +8,20 @@ const slides = [
   {
     src: "/assets/01-04c909f1c6.jpg",
     alt: "Aquatherm green pipe systems",
+    frameClassName: "h-[41%]",
+    imageClassName: "object-cover object-top",
   },
   {
     src: "/assets/02-4fa84839d5.jpg",
     alt: "Aquatherm single pipe detail",
+    frameClassName: "h-[41%]",
+    imageClassName: "object-cover object-top",
   },
   {
     src: "/assets/03-2950dc42ef.png",
     alt: "Aquatherm pipe technology evolution",
+    frameClassName: "h-[68%]",
+    imageClassName: "object-contain object-top",
   },
 ];
 
@@ -35,7 +41,7 @@ export function HeroCarousel() {
       <AnimatePresence mode="wait">
         <motion.div
           key={slides[index].src}
-          className="absolute inset-0 p-5 sm:p-7"
+          className={`absolute inset-x-0 top-0 overflow-hidden ${slides[index].frameClassName}`}
           initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 1.01 }}
@@ -47,7 +53,7 @@ export function HeroCarousel() {
             fill
             priority={index === 0}
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className="object-contain"
+            className={slides[index].imageClassName}
           />
         </motion.div>
       </AnimatePresence>

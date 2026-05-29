@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,#ecfdf5,transparent_38%),linear-gradient(180deg,#ffffff,#f8fafc)] transition-colors duration-300 dark:bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.13),transparent_35%),linear-gradient(180deg,#111113,#18181b)]">
       <div className="premium-grid absolute inset-0 opacity-35" />
-      <Container className="relative grid min-h-[calc(100vh-5rem)] items-center gap-12 py-14 lg:grid-cols-[1fr_0.92fr] lg:py-20">
+      <Container className="relative grid gap-12 py-8 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[1fr_0.92fr] lg:items-center lg:py-20">
         <Reveal>
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">
@@ -52,7 +52,7 @@ export function HeroSection() {
 
         <Reveal delay={0.12}>
           <div className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-zinc-100 shadow-2xl shadow-zinc-950/15 dark:bg-zinc-900 dark:shadow-black/30 lg:aspect-[5/6]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-zinc-100 shadow-2xl shadow-zinc-950/15 dark:bg-zinc-900 dark:shadow-black/30">
               <HeroCarousel />
               <div className="absolute bottom-6 left-6 right-6 rounded-lg bg-white/92 p-5 shadow-xl backdrop-blur dark:bg-zinc-950/78 dark:shadow-black/30">
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-600">
