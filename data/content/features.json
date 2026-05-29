@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Eficent ne Energji",
+    "description": "Vetite superiore te izolimit reduktojne humbjen e energjise dhe kostot operacionale deri ne 40%.",
+    "metric": "40% kursim energjie",
+    "icon": "zap",
+    "accent": "emerald"
+  },
+  {
+    "title": "Rezistent ndaj Korrozionit",
+    "description": "Inxhinieruar per te perballuar mjedise korrozive per jetegjatesi te madhe sherbimi.",
+    "metric": "15 vite garanci",
+    "icon": "shield",
+    "accent": "sky"
+  },
+  {
+    "title": "Miqesor ndaj Mjedisit",
+    "description": "Prodhuar nga materiale te qendrueshme me gjurme karboni te reduktuar.",
+    "metric": "100% te riciklueshme",
+    "icon": "leaf",
+    "accent": "emerald"
+  },
+  {
+    "title": "Instalim i Lehte",
+    "description": "Sistemi i avancuar i bashkimit permes nxehtesise siguron instalim te shpejte dhe te sigurt.",
+    "metric": "50% me shpejt",
+    "icon": "settings",
+    "accent": "violet"
+  }
+]

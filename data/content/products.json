@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Sisteme Tubacionesh PP-R",
+    "slug": "sisteme-tubacionesh-pp-r",
+    "category": "Sisteme tubacionesh",
+    "description": "Tubacione të avancuara polipropileni për ujë të pijshëm dhe HVAC me rezistencë të lartë ndaj temperaturave.",
+    "image": "/assets/01-04c909f1c6.jpg",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Rakorderi Industriale",
+    "slug": "rakorderi-industriale",
+    "category": "Sisteme tubacionesh",
+    "description": "Rakorderi me performancë të lartë të projektuara për mjedise industriale të kërkueshme.",
+    "image": "/assets/02-4fa84839d5.jpg",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Valvola Kontrolli",
+    "slug": "valvola-kontrolli",
+    "category": "Sisteme tubacionesh",
+    "description": "Valvola të inxhinieruara me precizion për kontrollin e rrjedhës dhe menaxhimin e sistemit.",
+    "image": "/assets/03-2950dc42ef.png",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Sisteme Speciale",
+    "slug": "sisteme-speciale",
+    "category": "Sisteme tubacionesh",
+    "description": "Zgjidhje të personalizuara për aplikime unike dhe mjedise sfiduese.",
+    "image": "/assets/04-2130549bbe.png",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Ndërtesa Komerciale",
+    "slug": "ndertesa-komerciale",
+    "category": "Sisteme tubacionesh",
+    "description": "Zgjidhje të plota tubacionesh për ndërtesa zyresh, hotele, qendra tregtare dhe komplekse komerciale, duke siguruar performancë të besueshme dhe mirëmbajtje minimale.",
+    "image": "/assets/05-eec7e8fa49.jpg",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Sisteme Rezidenciale",
+    "slug": "sisteme-rezidenciale",
+    "category": "Sisteme tubacionesh",
+    "description": "Zgjidhje inovative tubacionesh për shtëpi individuale dhe rezidenca me shumë njësi, të projektuara për besueshmëri afatgjatë dhe instalim të thjeshtë.",
+    "image": "/assets/06-9f986841d1.png",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Aplikime Industriale",
+    "slug": "aplikime-industriale",
+    "category": "Sisteme tubacionesh",
+    "description": "Sisteme tubacionesh industriale të projektuara për të përballuar kushte ekstreme në prodhim, përpunim kimik dhe mjedise të tjera industriale komplekse.",
+    "image": "/assets/07-7bca5d89fc.png",
+    "specs": [],
+    "sourceImage": null
+  },
+  {
+    "title": "Mjedise të Specializuara",
+    "slug": "mjedise-te-specializuara",
+    "category": "Sisteme tubacionesh",
+    "description": "Zgjidhje të personalizuara tubacionesh për qendra të dhënash, institucione shëndetësore dhe mjedise të tjera me kërkesa dhe rregullore specifike.",
+    "image": "/assets/08-1d6376fd2d.png",
+    "specs": [],
+    "sourceImage": null
+  }
+]

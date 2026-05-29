@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Condor Center Tirane",
+    "slug": "condor-center-tirane",
+    "location": "Tirane, Albania",
+    "description": "Kompleks modern zyrash me sisteme te avancuara HVAC dhe tubacione per uje te pijshem.",
+    "type": "Commercial",
+    "accent": "emerald"
+  },
+  {
+    "title": "Park Life Residence",
+    "slug": "park-life-residence",
+    "location": "Tirane, Albania",
+    "description": "Kompleks banimi luksoz me sisteme hidrosanitare te plota dhe ngrohje nendysheme.",
+    "type": "Residential",
+    "accent": "sky"
+  },
+  {
+    "title": "Green Coast Resort",
+    "slug": "green-coast-resort",
+    "location": "Palase, Albania",
+    "description": "Resort luksoz me sisteme komplekse tubacionesh per pishina dhe spa.",
+    "type": "Hospitality",
+    "accent": "violet"
+  }
+]

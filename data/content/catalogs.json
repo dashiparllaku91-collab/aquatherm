@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Aquatherm Parts Guide",
+    "description": "Udhezues i detajuar per te gjitha pjeset dhe komponentet e sistemeve Aquatherm, me specifikimet teknike dhe kodet e produkteve.",
+    "meta": "24 MB - PDF",
+    "edition": "2024 Edition",
+    "href": "https://aquatherm.com/wp-content/themes/Aquatherm/catalog/Aqautherm-Parts-Guide.pdf",
+    "accent": "emerald",
+    "icon": "tools"
+  },
+  {
+    "title": "Aquatherm Design Guide",
+    "description": "Udhezues i plote qe ofron principe projektimi dhe praktika me te mira per sistemet e tubacioneve.",
+    "meta": "18 MB - PDF",
+    "edition": "2021 Edition",
+    "href": "https://aquatherm.com/wp-content/uploads/2018/10/AQUA26504-Design-Guide.pdf",
+    "accent": "sky",
+    "icon": "drafting"
+  },
+  {
+    "title": "Katalogu Teknik",
+    "description": "Katalog teknik i detajuar per te gjitha sistemet e tubacioneve Aquatherm, me specifikimet teknike.",
+    "meta": "32 MB - PDF",
+    "edition": "Catalog 2021",
+    "href": "https://drive.google.com/file/d/1-QDLvHbXpeoHlcY7SLk9EuSw2hYzmWC8/view",
+    "accent": "violet",
+    "icon": "cogs"
+  }
+]
