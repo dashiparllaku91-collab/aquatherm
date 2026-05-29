@@ -1,10 +1,9 @@
 import {
+  ArrowRight,
   Download,
   DraftingCompass,
-  FileText,
   Mail,
   Settings,
-  Star,
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,25 +20,23 @@ const iconMap = {
 
 const accentMap = {
   emerald: {
-    panel:
-      "from-emerald-50 to-emerald-100 dark:from-emerald-950/35 dark:to-zinc-900",
     text: "text-emerald-600 dark:text-emerald-300",
-    button: "from-emerald-600 to-emerald-700",
+    bg: "bg-emerald-50 dark:bg-emerald-400/10",
   },
   sky: {
-    panel: "from-sky-50 to-blue-100 dark:from-sky-950/35 dark:to-zinc-900",
     text: "text-sky-600 dark:text-sky-300",
-    button: "from-sky-600 to-blue-700",
+    bg: "bg-sky-50 dark:bg-sky-400/10",
   },
   violet: {
-    panel:
-      "from-violet-50 to-purple-100 dark:from-violet-950/35 dark:to-zinc-900",
     text: "text-violet-600 dark:text-violet-300",
-    button: "from-violet-600 to-purple-700",
+    bg: "bg-violet-50 dark:bg-violet-400/10",
   },
 };
 
 export function CatalogsSection() {
+  const featured = catalogs[0];
+  const FeaturedIcon = iconMap[featured.icon];
+
   return (
     <section className="bg-white py-20 transition-colors duration-300 dark:bg-zinc-950 sm:py-24">
       <Container>
@@ -52,94 +49,126 @@ export function CatalogsSection() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {catalogs.map((catalog, index) => {
-            const Icon = iconMap[catalog.icon];
-            const accent = accentMap[catalog.accent];
-            return (
-              <Reveal key={catalog.title} delay={index * 0.06}>
-                <article className="group overflow-hidden rounded-lg border border-zinc-200/80 bg-white shadow-[0_18px_60px_rgba(15,23,42,0.06)] transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-[0_24px_70px_rgba(15,23,42,0.11)] dark:border-white/10 dark:bg-zinc-900/70 dark:shadow-black/20 dark:hover:border-emerald-400/30">
-                  <div
-                    className={`relative grid h-64 place-items-center bg-gradient-to-br ${accent.panel}`}
+        <div className="mt-12 overflow-hidden rounded-[2rem] border border-zinc-200/80 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-zinc-900/70 dark:shadow-black/25">
+          <div className="grid lg:grid-cols-[0.95fr_1.05fr]">
+            <Reveal>
+              <div className="relative h-full min-h-[420px] overflow-hidden bg-zinc-950 p-8 text-white sm:p-10">
+                <div className="premium-grid absolute inset-0 opacity-25" />
+                <div className="absolute -right-24 top-12 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
+                <div className="relative flex h-full flex-col justify-between gap-10">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.24em] text-emerald-300">
+                      Biblioteka teknike
+                    </p>
+                    <h3 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+                      Dokumente per projektim, porosi dhe instalim.
+                    </h3>
+                    <p className="mt-5 max-w-xl text-base leading-8 text-zinc-300">
+                      Zgjidhni katalogun qe i pershtatet fazes se projektit:
+                      komponentet, projektimi ose specifikimet teknike.
+                    </p>
+                  </div>
+
+                  <a
+                    href={featured.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-zinc-100"
                   >
-                    <div className="relative h-40 w-32 rounded-lg bg-white p-4 shadow-2xl transition duration-500 group-hover:scale-105 group-hover:rotate-2 dark:bg-zinc-950/90">
+                    Shkarko udhezuesin kryesor
+                    <Download className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="p-5 sm:p-7 lg:p-8">
+              <Reveal delay={0.06}>
+                <div className="mb-5 rounded-[1.4rem] border border-zinc-200/80 bg-zinc-50 p-5 dark:border-white/10 dark:bg-white/6">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                    <div className="relative h-36 w-28 shrink-0 rounded-[1rem] bg-white p-4 shadow-xl dark:bg-zinc-950">
                       <div className="flex h-full flex-col">
-                        <div className="text-center">
-                          <div className={`text-lg font-black ${accent.text}`}>
-                            AQUATHERM
-                          </div>
-                          <div className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                            {catalog.title.replace("Aquatherm ", "")}
-                          </div>
+                        <div className="text-center text-sm font-black text-emerald-600 dark:text-emerald-300">
+                          AQUATHERM
                         </div>
                         <div className="grid flex-1 place-items-center">
-                          <Icon className={`h-10 w-10 ${accent.text}`} />
+                          <FeaturedIcon className="h-9 w-9 text-emerald-600 dark:text-emerald-300" />
                         </div>
-                        <div className="text-center text-xs text-zinc-500">
-                          {catalog.edition}
+                        <div className="text-center text-[11px] text-zinc-500">
+                          {featured.edition}
                         </div>
                       </div>
                     </div>
-                    <div className="absolute right-4 top-4 rounded-full bg-red-500 px-3 py-1 text-xs font-bold text-white">
-                      PDF
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                      {catalog.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                      {catalog.description}
-                    </p>
-                    <div className="mt-4 flex items-center justify-between">
-                      <span className="text-sm text-zinc-500 dark:text-zinc-400">
-                        {catalog.meta}
-                      </span>
-                      <div className="flex text-yellow-500">
-                        {Array.from({ length: 5 }).map((_, starIndex) => (
-                          <Star
-                            key={starIndex}
-                            className="h-3.5 w-3.5 fill-current"
-                          />
-                        ))}
+                    <div>
+                      <div className="mb-2 inline-flex rounded-full bg-red-500 px-2.5 py-1 text-xs font-bold text-white">
+                        PDF
                       </div>
+                      <h4 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                        {featured.title}
+                      </h4>
+                      <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                        {featured.description}
+                      </p>
+                      <p className="mt-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
+                        {featured.meta}
+                      </p>
                     </div>
-                    <a
-                      href={catalog.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r ${accent.button} px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl`}
-                    >
-                      <Download className="h-4 w-4" />
-                      Shkarko Tani
-                    </a>
                   </div>
-                </article>
+                </div>
               </Reveal>
-            );
-          })}
+
+              <div className="grid gap-3">
+                {catalogs.slice(1).map((catalog, index) => {
+                  const Icon = iconMap[catalog.icon];
+                  const accent = accentMap[catalog.accent];
+
+                  return (
+                    <Reveal key={catalog.title} delay={0.1 + index * 0.05}>
+                      <a
+                        href={catalog.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex items-center gap-4 rounded-[1.2rem] border border-zinc-200/80 bg-white p-4 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg dark:border-white/10 dark:bg-zinc-950/60 dark:hover:border-emerald-400/30"
+                      >
+                        <div
+                          className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${accent.bg}`}
+                        >
+                          <Icon className={`h-6 w-6 ${accent.text}`} />
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-zinc-950 dark:text-zinc-50">
+                            {catalog.title}
+                          </h4>
+                          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                            {catalog.meta}
+                          </p>
+                        </div>
+                        <ArrowRight className="ml-auto h-4 w-4 text-zinc-400 transition group-hover:translate-x-1 group-hover:text-emerald-600" />
+                      </a>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
 
         <Reveal delay={0.12}>
-          <div className="relative mt-16 overflow-hidden rounded-lg bg-gradient-to-br from-emerald-600 to-zinc-950 p-8 text-center text-white shadow-2xl shadow-emerald-900/20 sm:p-12">
-            <div className="premium-grid absolute inset-0 opacity-30" />
-            <div className="relative">
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white/15">
-                <FileText className="h-8 w-8" />
+          <div className="relative mt-8 overflow-hidden rounded-[1.5rem] border border-emerald-200/40 bg-emerald-50 p-6 text-zinc-950 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-white sm:p-8">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight">
+                  Kerkoni materiale te tjera teknike
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+                  Nese keni nevoje per me shume informacion ose materiale
+                  teknike specifike, kontaktoni ekipin tone teknik.
+                </p>
               </div>
-              <h3 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Kerkoni materiale te tjera teknike
-              </h3>
-              <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-white/75">
-                Nese keni nevoje per me shume informacion ose materiale teknike
-                specifike, kontaktoni ekipin tone teknik.
-              </p>
-              <div className="mt-7">
-                <Button href="/contact" variant="secondary">
-                  <Mail className="h-4 w-4" />
-                  Na Kontaktoni
-                </Button>
-              </div>
+              <Button href="/contact" variant="secondary">
+                <Mail className="h-4 w-4" />
+                Na Kontaktoni
+              </Button>
             </div>
           </div>
         </Reveal>

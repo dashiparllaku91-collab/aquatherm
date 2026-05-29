@@ -6,7 +6,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { categories } from "@/lib/content";
+import { getWhatsAppUrl } from "@/services/contact";
 import { cn } from "@/utils/cn";
 
 const links = [
@@ -102,49 +104,136 @@ export function Navbar() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-50 bg-zinc-950/40 lg:hidden"
+            className="fixed inset-0 z-[90] bg-zinc-950/75 backdrop-blur-sm lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
           >
             <motion.div
-              className="ml-auto flex h-full w-[min(88vw,380px)] flex-col bg-white p-5 shadow-2xl dark:bg-zinc-950"
+              className="relative ml-auto flex h-dvh w-[min(92vw,410px)] flex-col overflow-y-auto border-l border-white/10 bg-[#0c1014] p-5 text-white shadow-2xl shadow-black/40"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 260 }}
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-zinc-950 dark:text-zinc-50">
-                  Aquatherm MJ
-                </span>
-                <ThemeToggle />
-                <button
-                  className="grid h-10 w-10 place-items-center rounded-full bg-zinc-100 dark:bg-white/10"
+              <div className="pointer-events-none absolute inset-0 opacity-20 premium-grid" />
+              <div className="pointer-events-none absolute -right-20 top-8 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" />
+              <div className="pointer-events-none absolute -left-24 bottom-20 h-60 w-60 rounded-full bg-sky-500/10 blur-3xl" />
+
+              <div className="relative z-10 flex items-center justify-between">
+                <Link
+                  href="/"
                   onClick={() => setOpen(false)}
+                  className="flex items-center gap-3"
+                  aria-label="Aquatherm MJ home"
                 >
-                  <X className="h-5 w-5" />
-                </button>
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-zinc-950 shadow-lg shadow-black/20">
+                    <span className="h-5 w-5 rounded-full border-4 border-emerald-500" />
+                  </span>
+                  <span>
+                    <span className="block font-bold tracking-tight">
+                      Aquatherm MJ
+                    </span>
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">
+                      Premium Tubacione
+                    </span>
+                  </span>
+                </Link>
+                <div className="flex items-center gap-2">
+                  <ThemeToggle />
+                  <button
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/10 text-zinc-100 transition hover:bg-white/15"
+                    onClick={() => setOpen(false)}
+                    aria-label="Close menu"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
               </div>
-              <div className="mt-8 space-y-2">
+
+              <div className="relative z-10 mt-8 rounded-lg border border-white/10 bg-white/[0.08] p-2 shadow-xl shadow-black/20">
                 {links.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-4 py-3 font-semibold text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/10"
+                    className={cn(
+                      "flex min-h-12 items-center justify-between rounded-md px-4 py-3 text-base font-semibold text-white transition hover:bg-white/10",
+                      pathname === link.href &&
+                        "bg-white text-zinc-950 hover:bg-white hover:text-zinc-950",
+                    )}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    <span
+                      className={cn(
+                        "text-xs text-emerald-300",
+                        pathname === link.href && "text-emerald-700",
+                      )}
+                    >
+                      /
+                    </span>
                   </Link>
                 ))}
                 <Link
                   href="/search"
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-4 py-3 font-semibold text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/10"
+                  className={cn(
+                    "flex min-h-12 items-center justify-between rounded-md px-4 py-3 text-base font-semibold text-white transition hover:bg-white/10",
+                    pathname === "/search" &&
+                      "bg-white text-zinc-950 hover:bg-white hover:text-zinc-950",
+                  )}
                 >
-                  Kerkim
+                  <span>Kerkim</span>
+                  <Search
+                    className={cn(
+                      "h-4 w-4 text-emerald-300",
+                      pathname === "/search" && "text-emerald-700",
+                    )}
+                  />
+                </Link>
+              </div>
+
+              <div className="relative z-10 mt-5">
+                <p className="px-1 text-xs font-bold uppercase tracking-[0.22em] text-emerald-300">
+                  Kategorite
+                </p>
+                <div className="mt-3 grid gap-2">
+                  {categories.map((category) => (
+                    <Link
+                      key={category.slug}
+                      href={`/categories/${category.slug}`}
+                      onClick={() => setOpen(false)}
+                      className="rounded-lg border border-white/10 bg-white/[0.07] p-4 transition hover:border-emerald-300/30 hover:bg-white/[0.1]"
+                    >
+                      <span className="block text-base font-semibold text-white">
+                        {category.title}
+                      </span>
+                      <span className="mt-1 line-clamp-2 block text-sm leading-5 text-zinc-300">
+                        {category.description}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-auto grid gap-3 pt-6">
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-zinc-950 shadow-lg shadow-emerald-950/20 transition hover:-translate-y-0.5 hover:bg-[#38e37a]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  WhatsApp
+                </a>
+                <Link
+                  href="/contact"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+                >
+                  Na Kontaktoni
                 </Link>
               </div>
             </motion.div>
