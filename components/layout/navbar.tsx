@@ -58,6 +58,7 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          {/*
           <div className="group relative">
             <button className="rounded-full px-4 py-2 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white">
               Kategorite
@@ -79,9 +80,11 @@ export function Navbar() {
               ))}
             </div>
           </div>
+          */}
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
+          {/*
           <Link
             href="/search"
             className="grid h-11 w-11 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:text-emerald-700 hover:shadow-md"
@@ -89,6 +92,7 @@ export function Navbar() {
           >
             <Search className="h-5 w-5" />
           </Link>
+          */}
           <ThemeToggle />
         </div>
 
