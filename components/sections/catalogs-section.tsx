@@ -1,16 +1,12 @@
-import {
-  ArrowRight,
-  Download,
-  DraftingCompass,
-  Mail,
-  Settings,
-  Wrench,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+ "use client";
+
+import { ArrowRight, Download, DraftingCompass, Settings, Wrench } from "lucide-react";
+import { useLanguage } from "@/components/i18n/language-provider";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionTitle } from "@/components/ui/section-title";
 import { catalogs } from "@/lib/content";
+import { getLocalizedCatalog } from "@/lib/localized-content";
 
 const iconMap = {
   tools: Wrench,
@@ -34,7 +30,11 @@ const accentMap = {
 };
 
 export function CatalogsSection() {
-  const featured = catalogs[0];
+  const { language } = useLanguage();
+  const localizedCatalogs = catalogs.map((catalog) =>
+    getLocalizedCatalog(language, catalog),
+  );
+  const featured = localizedCatalogs[0];
   const FeaturedIcon = iconMap[featured.icon];
 
   return (
@@ -42,9 +42,17 @@ export function CatalogsSection() {
       <Container>
         <Reveal>
           <SectionTitle
-            eyebrow="Dokumentacioni Teknik"
-            title="Kataloget dhe Broshurat Teknike"
-            description="Aksesoni dokumentacionin teknik dhe kataloget profesionale te Aquatherm per te eksploruar gamen tone te plote te produkteve."
+            eyebrow={language === "sq" ? "Dokumentacioni Teknik" : "Technical Documentation"}
+            title={
+              language === "sq"
+                ? "Kataloget dhe Broshurat Teknike"
+                : "Technical Catalogs and Brochures"
+            }
+            description={
+              language === "sq"
+                ? "Aksesoni dokumentacionin teknik dhe kataloget profesionale te Aquatherm per te eksploruar gamen tone te plote te produkteve."
+                : "Access Aquatherm technical documentation and professional catalogs to explore the full product range."
+            }
             align="center"
           />
         </Reveal>
@@ -58,14 +66,17 @@ export function CatalogsSection() {
                 <div className="relative flex h-full flex-col justify-between gap-10">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.24em] text-emerald-300">
-                      Biblioteka teknike
+                      {language === "sq" ? "Biblioteka teknike" : "Technical library"}
                     </p>
                     <h3 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-                      Dokumente per projektim, porosi dhe instalim.
+                      {language === "sq"
+                        ? "Dokumente per projektim, porosi dhe instalim."
+                        : "Documents for design, ordering and installation."}
                     </h3>
                     <p className="mt-5 max-w-xl text-base leading-8 text-zinc-300">
-                      Zgjidhni katalogun qe i pershtatet fazes se projektit:
-                      komponentet, projektimi ose specifikimet teknike.
+                      {language === "sq"
+                        ? "Zgjidhni katalogun qe i pershtatet fazes se projektit: komponentet, projektimi ose specifikimet teknike."
+                        : "Choose the catalog that fits your project phase: components, design, or technical specifications."}
                     </p>
                   </div>
 
@@ -75,7 +86,7 @@ export function CatalogsSection() {
                     rel="noreferrer"
                     className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-zinc-100"
                   >
-                    Shkarko udhezuesin kryesor
+                    {language === "sq" ? "Shkarko udhezuesin kryesor" : "Download the main guide"}
                     <Download className="h-4 w-4" />
                   </a>
                 </div>
@@ -118,7 +129,7 @@ export function CatalogsSection() {
               </Reveal>
 
               <div className="grid gap-3">
-                {catalogs.slice(1).map((catalog, index) => {
+                {localizedCatalogs.slice(1).map((catalog, index) => {
                   const Icon = iconMap[catalog.icon];
                   const accent = accentMap[catalog.accent];
 
@@ -152,26 +163,6 @@ export function CatalogsSection() {
             </div>
           </div>
         </div>
-
-        <Reveal delay={0.12}>
-          <div className="relative mt-8 overflow-hidden rounded-[1.5rem] border border-emerald-200/40 bg-emerald-50 p-6 text-zinc-950 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-white sm:p-8">
-            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div>
-                <h3 className="text-2xl font-semibold tracking-tight">
-                  Kerkoni materiale te tjera teknike
-                </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-                  Nese keni nevoje per me shume informacion ose materiale
-                  teknike specifike, kontaktoni ekipin tone teknik.
-                </p>
-              </div>
-              <Button href="/contact" variant="secondary">
-                <Mail className="h-4 w-4" />
-                Na Kontaktoni
-              </Button>
-            </div>
-          </div>
-        </Reveal>
       </Container>
     </section>
   );

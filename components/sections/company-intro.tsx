@@ -1,14 +1,31 @@
+ "use client";
+
 import { CheckCircle2 } from "lucide-react";
 import Image from "next/image";
+import { useLanguage } from "@/components/i18n/language-provider";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { getSection, siteContent } from "@/lib/content";
+import { siteContent } from "@/lib/content";
 
 export function CompanyIntro() {
-  const about = getSection("about");
+  const { language } = useLanguage();
   const image =
     siteContent.images.find((item) => item.local?.includes("03-"))?.local ??
     siteContent.images.find((item) => item.local?.endsWith(".jpg"))?.local;
+  const points =
+    language === "sq"
+      ? [
+          "Izolim superior qe ndihmon ne uljen e humbjes se energjise dhe kostove operative.",
+          "Rezistence ndaj mjediseve korrozive per jetegjatesi me te larte sherbimi.",
+          "Materiale te qendrueshme me ndikim me te ulet mjedisor.",
+          "Teknologji bashkimi me nxehtesi per instalim te shpejte dhe te sigurt.",
+        ]
+      : [
+          "Superior insulation that helps reduce energy loss and operating costs.",
+          "Resistance to corrosive environments for longer service life.",
+          "Sustainable materials with a lower environmental footprint.",
+          "Heat-fusion joining technology for fast and secure installation.",
+        ];
 
   return (
     <section className="relative overflow-hidden bg-zinc-950 py-20 text-white transition-colors duration-300 dark:bg-[#0d0d10] sm:py-24">
@@ -31,16 +48,20 @@ export function CompanyIntro() {
         <Reveal delay={0.08}>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-400">
-              Rreth Aquatherm
+              {language === "sq" ? "Rreth Aquatherm" : "About Aquatherm"}
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-              {about?.title ?? "Teknologji te avancuara tubacionesh"}
+              {language === "sq"
+                ? "Teknologji te avancuara tubacionesh"
+                : "Advanced piping technology"}
             </h2>
             <p className="mt-6 text-lg leading-8 text-zinc-300">
-              {about?.text[0]}
+              {language === "sq"
+                ? "Inxhinieruar per performance superiore dhe besueshmeri afatgjate, sistemet tona vendosin standarde te reja ne industri me teknologji gjermane dhe certifikime nderkombetare."
+                : "Engineered for superior performance and long-term reliability, our systems set new industry standards with German technology and international certifications."}
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {(about?.text.slice(1, 5) ?? []).map((item) => (
+              {points.map((item) => (
                 <div key={item} className="flex gap-3">
                   <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-emerald-400" />
                   <p className="text-sm leading-6 text-zinc-300">{item}</p>

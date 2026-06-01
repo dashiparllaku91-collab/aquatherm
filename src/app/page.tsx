@@ -1,15 +1,16 @@
 import { AlcaSection } from "@/components/sections/alca-section";
 import { CatalogsSection } from "@/components/sections/catalogs-section";
 import type { Metadata } from "next";
-import { CategoryGrid } from "@/components/sections/category-grid";
 import { CompanyIntro } from "@/components/sections/company-intro";
 import { CTASection } from "@/components/sections/cta-section";
 import { FeaturedProducts } from "@/components/sections/featured-products";
+import { FeaturedSolutionsSection } from "@/components/sections/featured-solutions-section";
 import { FeaturesSection } from "@/components/sections/features-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { TrustSection } from "@/components/sections/trust-section";
+import { VideoShowcaseSection } from "@/components/sections/video-showcase-section";
 
 export const metadata: Metadata = {
   title: "Aquatherm MJ | Premium Tubacione ne Shqiperi",
@@ -25,7 +26,8 @@ export default function Home() {
       <TrustSection />
       <FeaturesSection />
       <FeaturedProducts />
-      <CategoryGrid />
+      <FeaturedSolutionsSection />
+      <VideoShowcaseSection />
       <CompanyIntro />
       <ServicesSection />
       <AlcaSection />

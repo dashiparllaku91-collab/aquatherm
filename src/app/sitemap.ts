@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories, products } from "@/lib/content";
+import { solutions } from "@/lib/solutions";
 
 const baseUrl = "https://aquatherm-mj-modern.vercel.app";
 
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/products",
     "/services",
+    "/solutions",
     "/contact",
     "/search",
     "/privacy",
@@ -27,5 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  return [...staticRoutes, ...productRoutes, ...categoryRoutes];
+  const solutionRoutes = solutions.map((solution) => ({
+    url: `${baseUrl}/solutions/${solution.slug}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...categoryRoutes, ...solutionRoutes];
 }
