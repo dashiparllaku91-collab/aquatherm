@@ -27,6 +27,11 @@ type NavKey =
 
 type HeroStatKey = "Vite eksperience" | "Vite garanci" | "Projekte";
 
+type PipeSystemDetail = {
+  title: string;
+  body: string[];
+};
+
 type Translation = {
   nav: Record<NavKey, string>;
   hero: {
@@ -38,6 +43,15 @@ type Translation = {
     warranty: string;
     quality: string;
     stats: Record<HeroStatKey, string>;
+  };
+  pipeSystems: {
+    eyebrow: string;
+    heroTitle: string;
+    imageAlt: string;
+    introTitle: string;
+    introParagraphs: string[];
+    detailsTitle: string;
+    details: PipeSystemDetail[];
   };
   solutions: {
     eyebrow: string;
@@ -108,6 +122,53 @@ const dictionary: Record<Language, Translation> = {
         Projekte: "Projekte",
       },
     },
+    pipeSystems: {
+      eyebrow: "SISTEM",
+      heroTitle: "aquatherm pipe systems",
+      imageAlt: "Sisteme tubacionesh polipropileni aquatherm jeshile dhe blu",
+      introTitle: "AQUATHERM POLYPROPYLENE PIPE SYSTEMS",
+      introParagraphs: [
+        "Historia e sistemeve te tubacioneve aquatherm filloi ne vitin 1973, kur Gerhard Rosenberg themeloi nje kompani per sisteme ngrohjeje nendysheme me uje te ngrohte. Fillimisht, garazhi dhe bodrumi i pronarit sherbenin si seli dhe ambient prodhimi i kompanise.",
+        "Gjate me shume se 40 viteve, aquatherm eshte zhvilluar ne prodhuesin kryesor boteror te sistemeve plastike te tubacioneve prej polipropileni per inxhinieri impiantesh dhe sherbime ndertesash.",
+        "Linjat e shumta te produkteve ofrojne zgjidhje superiore per uje te pijshem, sisteme ngrohjeje, sisteme zjarrfikese, teknologji kondicionimi dhe ftohjeje, si edhe sisteme ngrohjeje dhe ftohjeje siperfaqesore.",
+        "Gama e produkteve permban rreth 17,000 artikuj ne gjashte linja produktesh. Falë vetive te vecanta te materialit, sistemet aquatherm dallohen per mundesite e shumta te aplikimit ne instalime te reja, riparime dhe rinovime.",
+      ],
+      detailsTitle: "AQUATHERM PIPE SYSTEMS",
+      details: [
+        {
+          title: "Karakteristikat",
+          body: [
+            "Sistemet e tubacioneve prej polipropileni aquatherm ndalojne demtimet nga korrozioni. Te gjitha materialet jane rezistente ndaj korrozionit dhe kane zhurme me te ulet te rrjedhjes krahasuar me tubat metalike. Tubat aquatherm jane opake, ndaj nuk ka rrezik te formimit te algave.",
+          ],
+        },
+        {
+          title: "Instalimi",
+          body: [
+            "Tubat dhe rakorderite aquatherm lidhen me saldim termik, duke krijuar nje njesi homogjene dhe te bashkuar pa rruge rrjedhjeje. Lidhjet me saldim termik jane me te forta se vete tubi dhe ofrojne siguri afatgjate ne pikat kritike te sistemit.",
+            "Nje saldim aquatherm i kryer si duhet krijon nje lidhje te perhershme dhe te papershkueshme. Nje tub aquatherm me diameter te jashtem 20 mm mund te saldohet termikisht ne vetem 5 sekonda.",
+            "Lidhjet e tubave aquatherm mund te testohen me presion hidraulik ose te vihen ne pune menjehere pas saldimit, pa kohe pritjeje.",
+          ],
+        },
+        {
+          title: "Cilesia",
+          body: [
+            "Cilesia eshte shume e rendesishme per aquatherm. Kjo reflektohet ne certifikimet kombetare dhe nderkombetare, si edhe ne nivelin e larte te kenaqesise se klienteve, instaluesve dhe inxhiniereve.",
+          ],
+        },
+        {
+          title: "Garancia",
+          body: [
+            "Falë cilesise se larte te produktit, aquatherm ofron garanci 10-vjecare per te gjithe tubat dhe rakorderite, ne vend te 2 viteve te aplikueshme sipas ligjit gjerman. Periudha e zgjatur e garancise mbulohet nga nje police sigurimi gjitheperfshirese.",
+          ],
+        },
+        {
+          title: "Avantazhi i cmimit",
+          body: [
+            "aquatherm ofron sisteme tubacionesh te qendrueshme dhe me cilesi te larte me nje raport optimal cmim / performance.",
+          ],
+        },
+      ],
+    },
     solutions: {
       eyebrow: "Zgjidhje Produktesh",
       title: "Zgjidhje te Vecuara",
@@ -170,6 +231,53 @@ const dictionary: Record<Language, Translation> = {
         "Vite garanci": "Years warranty",
         Projekte: "Projects",
       },
+    },
+    pipeSystems: {
+      eyebrow: "SYSTEM",
+      heroTitle: "aquatherm pipe systems",
+      imageAlt: "Aquatherm green and blue polypropylene pipe systems",
+      introTitle: "AQUATHERM POLYPROPYLENE PIPE SYSTEMS",
+      introParagraphs: [
+        "The history of the aquatherm pipe systems began in 1973 when Gerhard Rosenberg founded a company for warm water underfloor heating systems. Initially, the owner's garage and basement served as the company's headquarters and production facility.",
+        "In the past more than 40 years, aquatherm has developed into the world's leading manufacturer of plastic pipe systems made of polypropylene for plant engineering and building services.",
+        "The numerous product lines provide superior solutions in potable water applications, heating systems, fire sprinkler systems, air conditioning and refrigeration technology, as well as in surface heating and cooling systems.",
+        "The product range comprises almost 17,000 articles in six product lines. Due to their special material properties, the aquatherm pipe systems convince by their diverse application possibilities in new installation, repair and renovation.",
+      ],
+      detailsTitle: "AQUATHERM PIPE SYSTEMS",
+      details: [
+        {
+          title: "Characteristics",
+          body: [
+            "aquatherm polypropylene pipe systems stop corrosion damages. All materials are corrosion-resistant and have reduced flow noise compared to metallic pipes. aquatherm pipes are opaque, so there is no risk of algae formation.",
+          ],
+        },
+        {
+          title: "Installation",
+          body: [
+            "aquatherm pipes and fittings are connected by heat fusion, which creates a homogeneous, cohesive unit with no leak paths. Heat fusion connections are stronger than the pipe itself, providing lasting safety at critical points of a piping system.",
+            "A properly executed aquatherm fusion creates a permanent leakproof connection. An aquatherm pipe with an outside diameter of 20 mm can be heat fused in only 5 seconds.",
+            "aquatherm pipe connections can be hydraulic pressure tested or put into operation directly after their fusion. There are no waiting times.",
+          ],
+        },
+        {
+          title: "Quality",
+          body: [
+            "Quality is very important to aquatherm. This is reflected in national and international certification marks, and in the high satisfaction level of aquatherm customers, installers and engineers.",
+          ],
+        },
+        {
+          title: "Warranty",
+          body: [
+            "Due to the high product quality, aquatherm offers a 10-year warranty on all pipes and fittings instead of the 2 years applicable under German law. The extended warranty period is covered by a comprehensive insurance policy.",
+          ],
+        },
+        {
+          title: "Price advantage",
+          body: [
+            "aquatherm offers high quality, durable piping systems at an optimal price / performance ratio.",
+          ],
+        },
+      ],
     },
     solutions: {
       eyebrow: "Product Solutions",

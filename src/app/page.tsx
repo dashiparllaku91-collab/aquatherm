@@ -1,4 +1,5 @@
 import { AlcaSection } from "@/components/sections/alca-section";
+import { AquathermPipeSystemsSection } from "@/components/sections/aquatherm-pipe-systems-section";
 import { CatalogsSection } from "@/components/sections/catalogs-section";
 import type { Metadata } from "next";
 import { CompanyIntro } from "@/components/sections/company-intro";
@@ -26,6 +27,7 @@ export default function Home() {
       <TrustSection />
       <FeaturesSection />
       <FeaturedProducts />
+      <AquathermPipeSystemsSection />
       <FeaturedSolutionsSection />
       <VideoShowcaseSection />
       <CompanyIntro />

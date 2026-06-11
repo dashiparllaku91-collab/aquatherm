@@ -48,7 +48,7 @@ export function SolutionCardsGrid() {
                     <h3 className="line-clamp-2 min-h-[5.5rem] text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
                       {solution.title}
                     </h3>
-                    <p className="mt-4 line-clamp-4 text-sm leading-7 text-zinc-600 dark:text-zinc-300">
+                    <p className="mt-4 line-clamp-4 min-h-28 text-sm leading-7 text-zinc-600 dark:text-zinc-300">
                       {language === "sq"
                         ? solution.descriptionSq
                         : solution.description}
